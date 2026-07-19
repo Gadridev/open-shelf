@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --color-parchment: #efe7d6;
+  --color-parchment-dim: #e6dcc5;
+  --color-card: #fbf8f0;
+  --color-ink: #1e2a22;
+  --color-ink-soft: #46543c;
+  --color-forest: #2f4a3c;
+  --color-forest-dark: #1f3327;
+  --color-brass: #b8863b;
+  --color-brass-light: #d3a75f;
+  --color-rust: #a13d2b;
+  --color-moss: #4f6f56;
+  --color-line: #d8cbae;
+}
+
+@theme inline {
+  --breakpoint-xs: 26rem;
+  --color-parchment: var(--color-parchment);
+  --color-parchment-dim: var(--color-parchment-dim);
+  --color-card: var(--color-card);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-forest: var(--color-forest);
+  --color-forest-dark: var(--color-forest-dark);
+  --color-brass: var(--color-brass);
+  --color-brass-light: var(--color-brass-light);
+  --color-rust: var(--color-rust);
+  --color-moss: var(--color-moss);
+  --color-line: var(--color-line);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(30, 42, 34, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Punch hole on catalog cards */
+.catalog-hole {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+/* Ink stamp signature element */
+.stamp {
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+  transform: rotate(-4deg);
+}
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  opacity: 0.55;
+}
